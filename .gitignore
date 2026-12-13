@@ -1,0 +1,19 @@
+# Личные словари и временные файлы
+my_words.txt
+*.rar
+*.log
+
+# Сборка PyInstaller / Nuitka
+build/
+dist/
+*.spec
+*.build/
+*.dist/
+*.onefile-build/
+
+# Python и окружение
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.deb
