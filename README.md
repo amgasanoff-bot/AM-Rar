@@ -22,6 +22,18 @@ Install dependencies on Ubuntu / Kubuntu:
 sudo apt update && sudo apt install -y python3 python3-pyqt6 unrar
 ```
 
+## Download
+Ready-to-install `.deb` (Ubuntu / Kubuntu / Debian) and `.rpm` (Fedora / openSUSE / ALT Linux) packages are available on the [Releases](https://github.com) page.
+
+* **Ubuntu / Kubuntu / Debian:**
+  ```bash
+  sudo apt install ./am-rar_1.0.0_all.deb
+  ```
+* **Fedora / openSUSE / ALT Linux:**
+  ```bash
+  sudo dnf install ./am-rar-1.0.0-1.noarch.rpm
+  ```
+
 ## Build & Installation (.deb)
 ```bash
 git clone https://github.comamgasanoff-bot/AM-Rar.git

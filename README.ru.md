@@ -22,6 +22,18 @@
 sudo apt update && sudo apt install -y python3 python3-pyqt6 unrar
 ```
 
+## Скачать готовые пакеты
+Готовые установочные пакеты `.deb` (Ubuntu / Kubuntu / Debian) и `.rpm` (Fedora / openSUSE / ALT Linux) доступны в разделе [Releases](https://github.com).
+
+* **Ubuntu / Kubuntu / Debian:**
+  ```bash
+  sudo apt install ./am-rar_1.0.0_all.deb
+  ```
+* **Fedora / openSUSE / ALT Linux:**
+  ```bash
+  sudo dnf install ./am-rar-1.0.0-1.noarch.rpm
+  ```
+
 ## Сборка и установка (.deb)
 ```bash
 git clone https://github.comamgasanoff-bot/AM-Rar.git
