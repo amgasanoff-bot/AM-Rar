@@ -2,10 +2,10 @@
 
 # AM-Rar (v1.0.1)
 
-![Platform](https://shields.io)
-![Backend](https://shields.io)
-![UI](https://shields.io)
-![License](https://shields.io)
+![Platform](https://img.shields.io/badge/Platform-Linux-0078D6?style=flat-square)
+![Backend](https://img.shields.io/badge/Backend-unrar%20%2F%20RAM--disk-D97706?style=flat-square)
+![UI](https://img.shields.io/badge/UI-PyQt6-41CD52?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-6B7280?style=flat-square)
 
 **AM-Rar** is a lightweight native desktop GUI utility for **Linux** designed for high-speed multi-threaded recovery of forgotten **RAR** archive passwords (RAR3 / RAR5) using custom base wordlists, combinatorial rules, and keyboard layout translation.
 
@@ -28,7 +28,7 @@
 
 ## Download & Installation
 
-Ready-to-install `.deb` (Ubuntu / Kubuntu / Debian) and `.rpm` (Fedora / openSUSE / ALT Linux) packages are available on the [Releases](https://github.com) page.
+Ready-to-install `.deb` (Ubuntu / Kubuntu / Debian) and `.rpm` (Fedora / openSUSE / ALT Linux) packages are available on the [Releases](https://https://github.com/releases) page.
 
 * **Ubuntu / Kubuntu / Debian:**
   ```bash
@@ -44,7 +44,7 @@ Ready-to-install `.deb` (Ubuntu / Kubuntu / Debian) and `.rpm` (Fedora / openSUS
 Install dependencies (`python3`, `python3-pyqt6`, `unrar`) and build a local `.deb` package:
 
 ```bash
-git clone https://github.com
+git clone https://https://github.com.git
 cd AM-Rar
 chmod +x build_deb.sh
 ./build_deb.sh

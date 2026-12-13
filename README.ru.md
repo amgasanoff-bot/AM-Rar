@@ -2,10 +2,10 @@
 
 # AM-Rar (v1.0.1)
 
-![Platform](https://shields.io)
-![Backend](https://shields.io)
-![UI](https://shields.io)
-![License](https://shields.io)
+![Platform](https://img.shields.io/badge/Platform-Linux-0078D6?style=flat-square)
+![Backend](https://img.shields.io/badge/Backend-unrar%20%2F%20RAM--disk-D97706?style=flat-square)
+![UI](https://img.shields.io/badge/UI-PyQt6-41CD52?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-6B7280?style=flat-square)
 
 **AM-Rar** — лёгкая нативная графическая утилита для **Linux**, предназначенная для высокоскоростного многопоточного восстановления забытых паролей к архивам **RAR** (RAR3 / RAR5) с использованием словаря базовых слов, комбинаторных правил и перевода раскладки клавиатуры.
 
@@ -28,7 +28,7 @@
 
 ## Скачать и установить
 
-Готовые установочные пакеты `.deb` (Ubuntu / Kubuntu / Debian) и `.rpm` (Fedora / openSUSE / ALT Linux) доступны в разделе [Releases](https://github.com).
+Готовые установочные пакеты `.deb` (Ubuntu / Kubuntu / Debian) и `.rpm` (Fedora / openSUSE / ALT Linux) доступны в разделе [Releases](https://https://github.com/releases).
 
 * **Ubuntu / Kubuntu / Debian:**
   ```bash
@@ -44,7 +44,7 @@
 Установите зависимости (`python3`, `python3-pyqt6`, `unrar`) и соберите локальный `.deb`-пакет:
 
 ```bash
-git clone https://github.com
+git clone https://https://github.com.git
 cd AM-Rar
 chmod +x build_deb.sh
 ./build_deb.sh
