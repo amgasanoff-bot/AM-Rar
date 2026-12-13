@@ -1,0 +1,110 @@
+name: Build & Release DEB/RPM
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-packages:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools (fpm & rpm)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ruby ruby-dev build-essential rpm dpkg-dev
+          sudo gem install --no-document fpm
+
+      - name: Determine version
+        id: vars
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF#refs/tags/v}"
+          else
+            VERSION="1.0.0"
+          fi
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Prepare staging directory
+        run: |
+          mkdir -p staging/usr/bin
+          mkdir -p staging/usr/share/am-rar
+          mkdir -p staging/usr/share/applications
+          mkdir -p staging/usr/share/icons/hicolor/scalable/apps
+
+          cp am_rar.py staging/usr/share/am-rar/am_rar.py
+          chmod 755 staging/usr/share/am-rar/am_rar.py
+
+          if [ -f "am-rar.svg" ]; then
+            cp am-rar.svg staging/usr/share/am-rar/am-rar.svg
+            cp am-rar.svg staging/usr/share/icons/hicolor/scalable/apps/am-rar.svg
+          fi
+
+          cat << 'WRAPPER' > staging/usr/bin/am-rar
+          #!/bin/bash
+          exec python3 /usr/share/am-rar/am_rar.py "$@"
+          WRAPPER
+          chmod 755 staging/usr/bin/am-rar
+
+          cat << 'DESKTOP' > staging/usr/share/applications/am-rar.desktop
+          [Desktop Entry]
+          Version=1.0
+          Type=Application
+          Name=AM-Rar
+          Comment=Multi-threaded RAR password recovery utility
+          Comment[ru]=Многопоточное восстановление паролей RAR
+          Exec=am-rar
+          Icon=am-rar
+          Terminal=false
+          Categories=Utility;Archiving;Qt;
+          StartupWMClass=am_rar.py
+          DESKTOP
+
+      - name: Build .deb package
+        run: |
+          fpm -s dir -t deb \
+            -n am-rar \
+            -v "${{ steps.vars.outputs.version }}" \
+            -a all \
+            --description "Multi-threaded RAR password recovery utility (PyQt6)" \
+            --url "https://github.com" \
+            --maintainer "Albert <amgasanoff-bot@https://github.com>" \
+            -d "python3" \
+            -d "python3-pyqt6" \
+            -d "unrar" \
+            -C staging \
+            -p "am-rar_${{ steps.vars.outputs.version }}_all.deb" \
+            .
+
+      - name: Build .rpm package
+        run: |
+          fpm -s dir -t rpm \
+            -n am-rar \
+            -v "${{ steps.vars.outputs.version }}" \
+            -a noarch \
+            --description "Multi-threaded RAR password recovery utility (PyQt6)" \
+            --url "https://github.com" \
+            --maintainer "Albert <amgasanoff-bot@https://github.com>" \
+            -d "python3" \
+            -d "python3-qt6" \
+            -d "unrar" \
+            -C staging \
+            -p "am-rar-${{ steps.vars.outputs.version }}-1.noarch.rpm" \
+            .
+
+      - name: Publish Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            *.deb
+            *.rpm
+          generate_release_notes: true
